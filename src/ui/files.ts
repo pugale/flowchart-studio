@@ -4,7 +4,7 @@
 // =====================================================================
 import { parseDocJson } from '../core/docIO';
 import type { FlowEditor } from '../editor/FlowEditor';
-import { fileBase } from '../editor/fileName';
+import { fileBase, fileNameStem } from '../editor/fileName';
 import { $, toast } from './dom';
 
 interface FileHandle {
@@ -27,7 +27,7 @@ export class FileOps {
   constructor(private readonly ed: FlowEditor, private readonly afterLoad: () => void) {
     this.input.addEventListener('change', async () => {
       const f = this.input.files?.[0];
-      if (f) this.load(await f.text(), null);
+      if (f) this.load(await f.text(), null, f.name);
       this.input.value = '';
     });
   }
@@ -68,9 +68,10 @@ export class FileOps {
     this.input.click();
   }
 
-  load(text: string, handle: FileHandle | null): boolean {
+  load(text: string, handle: FileHandle | null, fileName = handle?.name): boolean {
     try {
       const doc = parseDocJson(text);
+      if (fileName) doc.name = fileNameStem(fileName);
       this.handle = handle;
       this.ed.loadDoc(doc);
     } catch (e) {

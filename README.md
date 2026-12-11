@@ -13,16 +13,16 @@ Autore: **Alessandro Puglisi** – alessandro.puglisi@eng.it
 - **Legenda automatica** raggruppata per colore di sfondo, con descrizioni; si può nascondere
 - **Diagramma da testo** (Ctrl+I): descrivi il processo a parole e il diagramma si disegna da solo
 - **Pannelli laterali nascondibili**, sfondo personalizzabile, griglia, zoom, annulla/ripeti, copia/incolla
-- Salvataggio in **JSON**, esportazione **PDF** e **JPG**
+- Salvataggio in **JSON**, esportazione **PDF**, **JPG** e **PNG**
 - Icona, **schermata di avvio** e **manuale** integrato (pulsante **?** o F1)
 
 ## Barra in alto
 | Elemento | Contenuto |
 |---|---|
-| **File ▾** | Nuovo diagramma · Apri… (Ctrl+O) |
-| Salva / Salva come… / ✎ Da testo | pulsanti diretti |
+| **File ▾** | Nuovo diagramma · Apri… (Ctrl+O) · Da testo |
+| 💾 Salva / ✎ Da testo / Crea testo | pulsanti diretti |
 | ↶ ↷ Raggruppa Elimina | modifica |
-| **Esporta ▾** | PDF · JPG |
+| **Esporta ▾** | PDF · JPG · PNG |
 | − 100% + Adatta | zoom |
 | Griglia · Legenda · Sfondo | vista |
 | **◧ ◨** | mostra / nascondi palette (sinistra) e pannello impostazioni (destra) |
@@ -87,7 +87,7 @@ src/
     cells.ts           utilità sulle celle
     shapes.ts          forme personalizzate e disegno della legenda
     text.ts            misura e a capo del testo (con cache)
-    exporter.ts        JPG e PDF (caricato solo quando serve)
+    exporter.ts        JPG, PNG e PDF (caricato solo quando serve)
   ui/                palette, pannello proprietà, finestra "Da testo", file
   examples/          esempio "Canali richiesta" (JSON e testo)
   env.d.ts           tipi globali (versione dell'app)

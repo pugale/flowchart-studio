@@ -27,12 +27,20 @@
         <div class="menu-list" role="menu" hidden>
           <button role="menuitem" data-action="new">Nuovo diagramma</button>
           <button role="menuitem" data-action="open">Apri… <span class="kbd">Ctrl+O</span></button>
+          <button role="menuitem" data-action="openImport">Da testo</button>
           <button role="menuitem" data-action="save">Salva <span class="kbd">Ctrl+S</span></button>
           <button role="menuitem" data-action="saveAs">Salva con nome… <span class="kbd">Ctrl+Maiusc+S</span></button>
           <button role="menuitem" data-action="summary">Crea testo riepilogativo…</button>
         </div>
       </div>
+      <button class="icon" data-action="save" title="Salva diagramma (Ctrl+S)" aria-label="Salva diagramma">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M4 3h13l4 4v14H3V3h1zM7 3v6h10V3M7 21v-8h10v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M9 3h5v4H9z" fill="currentColor"/>
+        </svg>
+      </button>
       <button class="hl" data-action="openImport" title="Crea il diagramma da una descrizione scritta (Ctrl+I)">✎ Da testo</button>
+      <button data-action="summary" title="Crea testo riepilogativo">Crea testo</button>
     </div>
 
     <div class="tb-group">
@@ -48,6 +56,7 @@
         <div class="menu-list" role="menu" hidden>
           <button role="menuitem" data-action="pdf">PDF</button>
           <button role="menuitem" data-action="jpg">JPG (immagine)</button>
+          <button role="menuitem" data-action="png">PNG (immagine)</button>
         </div>
       </div>
     </div>

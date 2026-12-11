@@ -121,11 +121,12 @@ ed.onModelChange = () => {
 ed.onZoom = s => { $('#zoom-label').textContent = Math.round(s * 100) + '%'; };
 
 /* ---------- Esportazione ---------- */
-async function exportAs(kind: 'jpg' | 'pdf'): Promise<void> {
+async function exportAs(kind: 'jpg' | 'png' | 'pdf'): Promise<void> {
   try {
     const mod = await import('./editor/exporter');   // caricato solo al primo export
-    if (kind === 'jpg') {
-      toast((await mod.exportJpg(ed)) ? 'JPG esportato' : 'Il diagramma è vuoto');
+    if (kind === 'jpg' || kind === 'png') {
+      const saved = kind === 'jpg' ? await mod.exportJpg(ed) : await mod.exportPng(ed);
+      toast(saved ? `${kind.toUpperCase()} esportato` : 'Il diagramma è vuoto');
       return;
     }
     toast('Creazione del PDF…');
@@ -171,6 +172,7 @@ const actions: Record<string, (el: HTMLElement) => unknown> = {
   delete: () => ed.deleteSelection(),
   fitLanes: () => { ed.fitAllLanes(); toast('Corsie adattate al contenuto'); },
   jpg: () => exportAs('jpg'),
+  png: () => exportAs('png'),
   pdf: () => exportAs('pdf'),
   zoomIn: () => ed.zoomIn(),
   zoomOut: () => ed.zoomOut(),

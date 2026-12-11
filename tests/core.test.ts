@@ -12,6 +12,7 @@ import { buildDiagramSummary } from '../src/core/summaryText';
 import { LANE_PRESETS, NODE_DEFS, PRESETS } from '../src/core/styles';
 import type { FlowDoc, Rect } from '../src/core/types';
 import { backgroundFirst } from '../src/core/zorder';
+import { fileNameStem } from '../src/editor/fileName';
 import exampleJson from '../src/examples/canali-richiesta.json?raw';
 import exampleText from '../src/examples/canali-richiesta.txt?raw';
 
@@ -185,6 +186,12 @@ describe('testo riepilogativo', () => {
 });
 
 describe('file JSON', () => {
+  it('propone il nome del file senza estensione come nome del progetto', () => {
+    expect(fileNameStem('Processo-richiesta.json')).toBe('Processo-richiesta');
+    expect(fileNameStem('Processo-richiesta.JSON')).toBe('Processo-richiesta');
+    expect(fileNameStem('.json')).toBe('diagramma');
+  });
+
   it('l\'esempio si legge e resta identico dopo salvataggio e riapertura', () => {
     const doc = parseDocJson(exampleJson);
     expect(doc.version).toBe(1);

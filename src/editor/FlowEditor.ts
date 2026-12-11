@@ -71,7 +71,7 @@ export class FlowEditor {
   /* =================== Configurazione =================== */
   private configureGraph(): void {
     const g = this.graph;
-    g.setHtmlLabels(false);          // testo SVG puro: esportazione JPG/PDF fedele
+    g.setHtmlLabels(false);          // testo SVG puro: esportazione immagini/PDF fedele
     g.setConnectable(true);
     g.setPanning(true);
     g.setDropEnabled(true);          // trascinando una forma su una corsia ci entra dentro

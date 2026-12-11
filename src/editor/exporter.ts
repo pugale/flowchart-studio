@@ -1,5 +1,5 @@
 // =====================================================================
-//  Esportazione: JPG (immagine) e PDF.
+//  Esportazione: JPG, PNG (immagini) e PDF.
 //  PDF: prima si prova la versione vettoriale (jsPDF + svg2pdf.js); se non
 //  riesce, si crea un PDF con l'immagine ad alta risoluzione del diagramma,
 //  così il PDF viene sempre prodotto.
@@ -56,7 +56,7 @@ function download(blob: Blob, name: string): void {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
-/** Disegna l'SVG su un canvas (usato per JPG e per il PDF di riserva) */
+/** Disegna l'SVG su un canvas (usato per le immagini e per il PDF di riserva) */
 async function rasterize(r: ExportSvg, scale: number, background: string): Promise<HTMLCanvasElement> {
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(r.svg)], { type: 'image/svg+xml' }));
   try {
@@ -77,15 +77,18 @@ async function rasterize(r: ExportSvg, scale: number, background: string): Promi
   }
 }
 
-export async function exportJpg(ed: FlowEditor, scale = 2): Promise<boolean> {
+async function exportImage(ed: FlowEditor, format: 'image/jpeg' | 'image/png', extension: string, scale: number, quality?: number): Promise<boolean> {
   const r = buildExportSvg(ed);
   if (!r) return false;
   const canvas = await rasterize(r, scale, ed.meta.settings.background);
-  const blob = await new Promise<Blob | null>(res => canvas.toBlob(res, 'image/jpeg', 0.95));
-  if (!blob) throw new Error('Conversione JPG non riuscita');
-  download(blob, fileBase(ed) + '.jpg');
+  const blob = await new Promise<Blob | null>(res => canvas.toBlob(res, format, quality));
+  if (!blob) throw new Error(`Conversione ${extension.toUpperCase()} non riuscita`);
+  download(blob, fileBase(ed) + '.' + extension);
   return true;
 }
+
+export const exportJpg = (ed: FlowEditor, scale = 2) => exportImage(ed, 'image/jpeg', 'jpg', scale, 0.95);
+export const exportPng = (ed: FlowEditor, scale = 2) => exportImage(ed, 'image/png', 'png', scale);
 
 /* ---------------- PDF ---------------- */
 const PDF_FONT = (family: string) =>

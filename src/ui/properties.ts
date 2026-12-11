@@ -86,7 +86,7 @@ export class PropertiesPanel {
     if (force) { this.flushLive(); this.legendSig = ''; }
     const s = this.sel();
     this.targets = s;
-    let h = '';
+    let h = `<h3>Progetto</h3>${fText('meta', 'name', 'Nome (usato per il file)', this.ed.meta.name)}`;
     if (s.nodes.length) h += this.nodePanel(s.nodes);
     if (s.lanes.length) h += this.lanePanel(s.lanes);
     if (s.edges.length) h += this.edgePanel(s.edges);
@@ -174,7 +174,6 @@ export class PropertiesPanel {
   private diagramPanel(): string {
     const s = this.ed.meta.settings;
     return `<h3>Diagramma</h3>
-      ${fText('meta', 'name', 'Nome (usato per i file)', this.ed.meta.name)}
       ${fColor('settings', 'background', 'Colore sfondo dashboard', s.background)}
       ${fChk('settings', 'grid', 'Mostra griglia', s.grid)}
       ${fChk('settings', 'snap', 'Aggancia alla griglia', s.snap)}
@@ -228,7 +227,7 @@ export class PropertiesPanel {
       case 'meta': ed.meta.name = String(v); ed.scheduleAutosave(); break;
       case 'legend': ed.updateLegend({ [k]: v }); syncToolbar(ed); break;
     }
-    if (scope !== 'node' || k === 'type') this.refresh(true);
+    if (!LIVE_TEXT.has(`${scope}:${k}`)) this.refresh(true);
   }
 
   private setTextIfChanged(cell: Cell | undefined, v: Value): void {
